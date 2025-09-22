@@ -4,6 +4,9 @@ import { logger } from '@/utils/Logger.js';
 import { Pop } from '@/utils/Pop.js';
 import { Modal } from 'bootstrap';
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter() // changes information about the route
 
 const categories = ['aesthetics', 'food', 'games', 'animals', 'vibes', 'misc']
 
@@ -16,7 +19,8 @@ const editableAlbumData = ref({
 
 async function createAlbum() {
   try {
-    await albumsService.createAlbum(editableAlbumData.value)
+    // NOTE make sure your service RETURNS a value so we can use it here
+    const album = await albumsService.createAlbum(editableAlbumData.value)
 
     editableAlbumData.value = {
       title: '',
@@ -26,6 +30,9 @@ async function createAlbum() {
     }
 
     Modal.getInstance('#album-form-modal').hide() // hide modal
+
+    // NOTE pushes the user to the details page
+    router.push({ name: 'Album Details', params: { albumId: album.id } })
   } catch (error) {
     Pop.error(error)
     logger.error('COULD NOT CREATE ALBUM', error)
