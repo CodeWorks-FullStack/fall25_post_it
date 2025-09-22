@@ -7,11 +7,18 @@ export const AlbumSchema = new Schema(
     title: { type: String, required: true, minLength: 3, maxLength: 25 },
     description: { type: String, required: false, minLength: 15, maxLength: 250 },
     coverImg: { type: String, required: true, maxLength: 1000 },
-    archived: { type: Boolean, required: true },
-    category: { type: String, enum: ['aesthetics', 'food', 'games', 'animal', 'vibes', 'misc'], required: true },
+    archived: { type: Boolean, required: true, default: false },
+    category: { type: String, enum: ['aesthetics', 'food', 'games', 'animals', 'vibes', 'misc'], required: true },
   },
   {
     timestamps: true,
     toJSON: { virtuals: true }
   }
 )
+
+AlbumSchema.virtual('creator', {
+  localField: 'creatorId',
+  ref: 'Account',
+  foreignField: '_id',
+  justOne: true
+})
