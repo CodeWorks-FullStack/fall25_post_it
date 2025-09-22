@@ -22,6 +22,25 @@ async function getAlbumById() {
     logger.error("COULD NOT GET ALBUM", error)
   }
 }
+
+async function archiveAlbum() {
+  const confirmed = await Pop.confirm(
+    'Are you sure you want to archive this album?',
+    'No one can add pictures to the album after it has been archived'
+  )
+
+  if (!confirmed) {
+    return
+  }
+
+  try {
+    // logger.log('ARCHIVE ALBUM!', route.params.albumId)
+    await albumsService.archiveAlbum(route.params.albumId)
+  } catch (error) {
+    Pop.error(error)
+    logger.error('COULD NOT ARCHIVE ALBUM', error)
+  }
+}
 </script>
 
 
@@ -29,26 +48,31 @@ async function getAlbumById() {
   <section v-if="album" class="container">
     <div class="row">
       <div class="col-12">
-        <div class="d-flex justify-content-center align-items-end rounded cover-img"
+        <div class="d-flex justify-content-center align-items-end rounded p-2 cover-img"
           :style="{ backgroundImage: `url(${album.coverImg})` }">
-          <div class="bg-dark w-75 rounded mb-5 p-2">
+          <div class="bg-dark rounded mb-5 p-2 album-details">
             <h2 class="text-center">
               {{ album.title }}
             </h2>
+            <p v-if="album.archived" class="text-center">
+              <span class="mdi mdi-sign-caution text-warning"></span>
+              This album has been archived
+              <span class="mdi mdi-sign-caution text-warning"></span>
+            </p>
             <p v-if="album.description">
               {{ album.description }}
             </p>
-            <div class="d-flex justify-content-between align-items-end">
+            <div class="d-md-flex justify-content-between align-items-end">
 
-              <div class="d-flex gap-2">
+              <div class="d-flex justify-content-center justify-content-md-start gap-2">
                 <div class="bg-purple rounded-pill px-3">
                   {{ album.category }}
                 </div>
-                <button class="btn btn-pink rounded-pill archive-button">
+                <button @click="archiveAlbum()" class="btn btn-pink rounded-pill archive-button" type="button">
                   Archive Album <span class="mdi mdi-close-circle"></span>
                 </button>
               </div>
-              <div class="d-flex gap-2 align-items-end">
+              <div class="d-flex gap-2 align-items-end justify-content-end">
                 <span>Created by {{ album.creator.name }}</span>
                 <img :src="album.creator.picture" :alt="'A picture of ' + album.creator.name" class="creator-img">
               </div>
@@ -84,5 +108,15 @@ async function getAlbumById() {
   aspect-ratio: 1/1;
   border-radius: 50%;
   object-fit: cover;
+}
+
+.album-details {
+  width: 75%;
+}
+
+@media screen AND (max-width: 767.8px) {
+  .album-details {
+    width: 100%;
+  }
 }
 </style>

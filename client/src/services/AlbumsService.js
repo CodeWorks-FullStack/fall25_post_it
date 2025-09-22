@@ -4,6 +4,12 @@ import { Album } from "@/models/Album.js"
 import { AppState } from "@/AppState.js"
 
 class AlbumsService {
+  async archiveAlbum(albumId) {
+    const response = await api.delete(`api/albums/${albumId}`)
+    logger.log('ARCHIVED ALBUM', response.data)
+    const album = new Album(response.data)
+    AppState.activeAlbum = album
+  }
   async getAlbumById(albumId) {
     AppState.activeAlbum = null // clears out ghost data
     const response = await api.get(`api/albums/${albumId}`)

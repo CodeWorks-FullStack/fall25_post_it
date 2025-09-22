@@ -18,6 +18,8 @@ defineProps({
         <div class="border-start border-purple border-2 d-flex justify-content-between align-items-center">
           <div class="ms-1">
             <b>{{ album.title }}</b>
+            <span v-if="album.archived" class="mdi mdi-sign-caution text-warning ms-2"
+              :title="album.title + ' has been archived'"></span>
             <div>
               <img :src="album.creator.picture" alt="" class="creator-img me-2 mt-2">
               <span>{{ album.creator.name }}</span>
