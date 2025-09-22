@@ -10,6 +10,7 @@ export class AlbumsController extends BaseController {
       .get('/:albumId', this.getAlbumById)
       .use(Auth0Provider.getAuthorizedUserInfo) // anything *after* the use requires auth
       .post('', this.createAlbum)
+      .delete('/:albumId', this.archiveAlbum)
   }
 
   async createAlbum(request, response, next) {
@@ -37,6 +38,16 @@ export class AlbumsController extends BaseController {
     try {
       const albumId = request.params.albumId // '/:jeremy' --> request.params.jeremy
       const album = await albumsService.getAlbumById(albumId)
+      response.send(album)
+    } catch (error) {
+      next(error)
+    }
+  }
+
+  async archiveAlbum(request, response, next) {
+    try {
+      const albumId = request.params.albumId
+      const album = await albumsService.archiveAlbum(albumId)
       response.send(album)
     } catch (error) {
       next(error)
