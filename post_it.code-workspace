@@ -8,5 +8,29 @@
       "name": "server",
       "path": "server"
     }
-  ]
+  ],
+  "settings": {
+    "workbench.colorCustomizations": {
+      "activityBar.activeBackground": "#07564d",
+      "activityBar.background": "#07564d",
+      "activityBar.foreground": "#e7e7e7",
+      "activityBar.inactiveForeground": "#e7e7e799",
+      "activityBarBadge.background": "#d313ec",
+      "activityBarBadge.foreground": "#e7e7e7",
+      "commandCenter.border": "#e7e7e799",
+      "sash.hoverBorder": "#07564d",
+      "statusBar.background": "#032723",
+      "statusBar.debuggingBackground": "#270307",
+      "statusBar.debuggingForeground": "#e7e7e7",
+      "statusBar.foreground": "#e7e7e7",
+      "statusBarItem.hoverBackground": "#07564d",
+      "statusBarItem.remoteBackground": "#032723",
+      "statusBarItem.remoteForeground": "#e7e7e7",
+      "titleBar.activeBackground": "#032723",
+      "titleBar.activeForeground": "#e7e7e7",
+      "titleBar.inactiveBackground": "#03272399",
+      "titleBar.inactiveForeground": "#e7e7e799"
+    },
+    "peacock.color": "#032723"
+  }
 }
