@@ -9,24 +9,27 @@ defineProps({
 
 
 <template>
-  <div class="rounded cover-img d-flex flex-column justify-content-end p-2 shadow-lg"
-    :style="{ backgroundImage: `url(${album.coverImg})` }">
+  <RouterLink :to="{ name: 'Album Details', params: { albumId: album.id } }"
+    :title="'Go check out the details page for ' + album.title">
+    <div class="rounded cover-img d-flex flex-column justify-content-end p-2 shadow-lg"
+      :style="{ backgroundImage: `url(${album.coverImg})` }">
 
-    <div class="bg-dark p-2 rounded">
-      <div class="border-start border-purple border-2 d-flex justify-content-between align-items-center">
-        <div class="ms-1">
-          <b>{{ album.title }}</b>
-          <div>
-            <img :src="album.creator.picture" alt="" class="creator-img me-2 mt-2">
-            <span>{{ album.creator.name }}</span>
+      <div class="bg-dark p-2 rounded album-info">
+        <div class="border-start border-purple border-2 d-flex justify-content-between align-items-center">
+          <div class="ms-1">
+            <b>{{ album.title }}</b>
+            <div>
+              <img :src="album.creator.picture" alt="" class="creator-img me-2 mt-2">
+              <span>{{ album.creator.name }}</span>
+            </div>
           </div>
-        </div>
-        <div>
-          5 <span class="mdi mdi-account-multiple"></span>
+          <div>
+            5 <span class="mdi mdi-account-multiple"></span>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </RouterLink>
 </template>
 
 
@@ -42,5 +45,18 @@ defineProps({
   min-height: 35dvh;
   background-size: cover;
   background-position: center;
+}
+
+a {
+  text-decoration: none;
+  color: unset;
+}
+
+.album-info {
+  transition: transform 200ms ease-in-out;
+}
+
+a:hover .album-info {
+  transform: translateY(-15px);
 }
 </style>
