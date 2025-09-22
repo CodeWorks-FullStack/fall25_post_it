@@ -1,6 +1,7 @@
 <script setup>
 import { AppState } from '@/AppState.js';
 import AlbumCard from '@/components/AlbumCard.vue';
+import ModalWrapper from '@/components/ModalWrapper.vue';
 import { albumsService } from '@/services/AlbumsService.js';
 import { logger } from '@/utils/Logger.js';
 import { Pop } from '@/utils/Pop.js';
@@ -25,6 +26,16 @@ async function getAlbums() {
 
 <template>
   <section class="container">
+    <div class="row filter-section">
+      <div class="col-md-3">
+        <div class="create-bg text-center py-4 fs-4 rounded" role="button" data-bs-toggle="modal"
+          data-bs-target="#album-form-modal">
+          <b>Create +</b>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="container">
     <div class="row">
       <div class="col-12">
         <h2>Popular Albums</h2>
@@ -37,6 +48,18 @@ async function getAlbums() {
       </div>
     </div>
   </section>
+
+  <ModalWrapper modalId="album-form-modal" modalHeader="Create Album">
+    heyo
+  </ModalWrapper>
 </template>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.create-bg {
+  background-image: url(https://images.unsplash.com/photo-1581084324492-c8076f130f86?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YWJzdHJhY3QlMjBncmVlbnxlbnwwfHwwfHx8Mg%3D%3D);
+}
+
+.filter-section b {
+  text-shadow: 1px 2px 3px black;
+}
+</style>
