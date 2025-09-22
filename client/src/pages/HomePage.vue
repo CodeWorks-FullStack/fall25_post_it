@@ -1,6 +1,7 @@
 <script setup>
 import { AppState } from '@/AppState.js';
 import AlbumCard from '@/components/AlbumCard.vue';
+import AlbumForm from '@/components/AlbumForm.vue';
 import ModalWrapper from '@/components/ModalWrapper.vue';
 import { albumsService } from '@/services/AlbumsService.js';
 import { logger } from '@/utils/Logger.js';
@@ -50,7 +51,7 @@ async function getAlbums() {
   </section>
 
   <ModalWrapper modalId="album-form-modal" modalHeader="Create Album">
-    heyo
+    <AlbumForm />
   </ModalWrapper>
 </template>
 
