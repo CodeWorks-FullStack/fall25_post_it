@@ -9,5 +9,6 @@ export class Album {
     this.createdAt = new Date(data.createdAt)
     this.updatedAt = new Date(data.updatedAt)
     this.creator = data.creator
+    this.description = data.description
   }
 }

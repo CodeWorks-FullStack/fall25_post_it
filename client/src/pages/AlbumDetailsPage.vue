@@ -1,11 +1,88 @@
 <script setup>
+import { AppState } from '@/AppState.js';
+import { albumsService } from '@/services/AlbumsService.js';
+import { logger } from '@/utils/Logger.js';
+import { Pop } from '@/utils/Pop.js';
+import { computed, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
 
+const album = computed(() => AppState.activeAlbum)
+const route = useRoute()
+
+onMounted(() => {
+  getAlbumById()
+})
+
+async function getAlbumById() {
+  try {
+    // logger.log('Album id is ' + route.params.albumId)
+    await albumsService.getAlbumById(route.params.albumId)
+  } catch (error) {
+    Pop.error(error)
+    logger.error("COULD NOT GET ALBUM", error)
+  }
+}
 </script>
 
 
 <template>
-  <h1>Album details page</h1>
+  <section v-if="album" class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="d-flex justify-content-center align-items-end rounded cover-img"
+          :style="{ backgroundImage: `url(${album.coverImg})` }">
+          <div class="bg-dark w-75 rounded mb-5 p-2">
+            <h2 class="text-center">
+              {{ album.title }}
+            </h2>
+            <p v-if="album.description">
+              {{ album.description }}
+            </p>
+            <div class="d-flex justify-content-between align-items-end">
+
+              <div class="d-flex gap-2">
+                <div class="bg-purple rounded-pill px-3">
+                  {{ album.category }}
+                </div>
+                <button class="btn btn-pink rounded-pill archive-button">
+                  Archive Album <span class="mdi mdi-close-circle"></span>
+                </button>
+              </div>
+              <div class="d-flex gap-2 align-items-end">
+                <span>Created by {{ album.creator.name }}</span>
+                <img :src="album.creator.picture" :alt="'A picture of ' + album.creator.name" class="creator-img">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section v-else class="container">
+    <div class="row">
+      <div class="col-12">
+        <h2 class="text-center">
+          Loading...
+          <span class="mdi mdi-loading mdi-spin"></span>
+
+        </h2>
+      </div>
+    </div>
+  </section>
 </template>
 
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.cover-img {
+  min-height: 60dvh;
+  background-size: cover;
+  background-position: center;
+}
+
+.creator-img {
+  height: 3rem;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+</style>

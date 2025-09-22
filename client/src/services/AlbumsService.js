@@ -4,6 +4,13 @@ import { Album } from "@/models/Album.js"
 import { AppState } from "@/AppState.js"
 
 class AlbumsService {
+  async getAlbumById(albumId) {
+    AppState.activeAlbum = null // clears out ghost data
+    const response = await api.get(`api/albums/${albumId}`)
+    logger.log('GOT ALBUM 📔', response.data)
+    const album = new Album(response.data)
+    AppState.activeAlbum = album
+  }
   async getAlbums() {
     const response = await api.get('api/albums')
     logger.log('GOT ALBUMS 📔📔📔', response.data)
