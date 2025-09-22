@@ -1,10 +1,27 @@
 import { dbContext } from "../db/DbContext.js"
 
 class AlbumsService {
-  // @ts-ignore
+
+
   async createAlbum(albumData) {
     const album = await dbContext.Albums.create(albumData)
+    // REVIEW cannot create and populate in the same request
     await album.populate('creator', 'name picture')
+    return album
+  }
+
+  async getAllAlbums() {
+    const albums = await dbContext.Albums.find().populate('creator', 'name picture')
+    return albums
+  }
+
+  async getAlbumById(albumId) {
+    const album = await dbContext.Albums.findById(albumId).populate('creator', 'name picture')
+
+    if (album == null) {
+      throw new Error(`Invalid album id: ${albumId}`)
+    }
+
     return album
   }
 }

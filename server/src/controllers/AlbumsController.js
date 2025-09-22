@@ -6,17 +6,37 @@ export class AlbumsController extends BaseController {
   constructor() {
     super('api/albums')
     this.router
-      .use(Auth0Provider.getAuthorizedUserInfo)
+      .get('', this.getAllAlbums)
+      .get('/:albumId', this.getAlbumById)
+      .use(Auth0Provider.getAuthorizedUserInfo) // anything *after* the use requires auth
       .post('', this.createAlbum)
   }
 
-  // @ts-ignore
   async createAlbum(request, response, next) {
     try {
       const albumData = request.body
       const userInfo = request.userInfo
       albumData.creatorId = userInfo.id // assigns ownership of data to whoever is logged in
       const album = await albumsService.createAlbum(albumData)
+      response.send(album)
+    } catch (error) {
+      next(error)
+    }
+  }
+
+  async getAllAlbums(request, response, next) {
+    try {
+      const albums = await albumsService.getAllAlbums()
+      response.send(albums)
+    } catch (error) {
+      next(error)
+    }
+  }
+
+  async getAlbumById(request, response, next) {
+    try {
+      const albumId = request.params.albumId // '/:jeremy' --> request.params.jeremy
+      const album = await albumsService.getAlbumById(albumId)
       response.send(album)
     } catch (error) {
       next(error)
