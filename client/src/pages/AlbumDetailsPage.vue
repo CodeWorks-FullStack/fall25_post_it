@@ -7,6 +7,7 @@ import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 
 const album = computed(() => AppState.activeAlbum)
+const account = computed(() => AppState.account)
 const route = useRoute()
 
 onMounted(() => {
@@ -68,7 +69,8 @@ async function archiveAlbum() {
                 <div class="bg-purple rounded-pill px-3">
                   {{ album.category }}
                 </div>
-                <button @click="archiveAlbum()" class="btn btn-pink rounded-pill archive-button" type="button">
+                <button v-if="album.creatorId == account?.id" @click="archiveAlbum()"
+                  class="btn btn-pink rounded-pill archive-button" type="button">
                   Archive Album <span class="mdi mdi-close-circle"></span>
                 </button>
               </div>
