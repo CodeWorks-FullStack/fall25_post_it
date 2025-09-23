@@ -63,7 +63,7 @@ async function createAlbum() {
       <select v-model="editableAlbumData.category" class="form-select" id="album-category"
         aria-label="Pick a category for your album" required>
         <option selected disabled value="">Select a category</option>
-        <option v-for="category in categories" :key="category" :value="category">
+        <option v-for="category in categories" :key="'select-option-' + category" :value="category">
           {{ category }}
         </option>
       </select>
