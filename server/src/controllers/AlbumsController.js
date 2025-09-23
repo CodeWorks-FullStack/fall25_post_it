@@ -1,6 +1,7 @@
 import { Auth0Provider } from "@bcwdev/auth0provider";
 import { albumsService } from "../services/AlbumsService.js";
 import BaseController from "../utils/BaseController.js";
+import { watchersService } from "../services/WatchersService.js";
 
 export class AlbumsController extends BaseController {
   constructor() {
@@ -8,7 +9,8 @@ export class AlbumsController extends BaseController {
     this.router
       .get('', this.getAllAlbums)
       .get('/:albumId', this.getAlbumById)
-      .use(Auth0Provider.getAuthorizedUserInfo) // anything *after* the use requires auth
+      .get('/:albumId/watchers', this.getWatchersByAlbumId)
+      .use(Auth0Provider.getAuthorizedUserInfo) // anything *after* the .use requires auth
       .post('', this.createAlbum)
       .delete('/:albumId', this.archiveAlbum)
   }
@@ -49,6 +51,16 @@ export class AlbumsController extends BaseController {
       const albumId = request.params.albumId
       const album = await albumsService.archiveAlbum(albumId)
       response.send(album)
+    } catch (error) {
+      next(error)
+    }
+  }
+
+  async getWatchersByAlbumId(request, response, next) {
+    try {
+      const albumId = request.params.albumId
+      const watchers = await watchersService.getWatchersByAlbumId(albumId)
+      response.send(watchers)
     } catch (error) {
       next(error)
     }
