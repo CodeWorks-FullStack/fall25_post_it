@@ -26,7 +26,7 @@ defineProps({
             </div>
           </div>
           <div>
-            5 <span class="mdi mdi-account-multiple"></span>
+            {{ album.watcherCount }} <span class="mdi mdi-account-multiple"></span>
           </div>
         </div>
       </div>

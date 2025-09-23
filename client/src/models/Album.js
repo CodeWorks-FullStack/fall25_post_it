@@ -10,5 +10,6 @@ export class Album {
     this.updatedAt = new Date(data.updatedAt)
     this.creator = data.creator
     this.description = data.description
+    this.watcherCount = data.watcherCount
   }
 }
