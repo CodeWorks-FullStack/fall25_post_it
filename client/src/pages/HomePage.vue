@@ -8,7 +8,15 @@ import { logger } from '@/utils/Logger.js';
 import { Pop } from '@/utils/Pop.js';
 import { computed, onMounted, ref } from 'vue';
 
-const albums = computed(() => AppState.albums)
+const albums = computed(() => {
+
+  if (selectedCategory.value == 'all') {
+    return AppState.albums
+  }
+
+  return AppState.albums.filter(album => album.category == selectedCategory.value)
+})
+
 const account = computed(() => AppState.account)
 
 const selectedCategory = ref('all')
@@ -68,7 +76,8 @@ async function getAlbums() {
       </div>
       <!-- TODO filter buttons -->
       <div v-for="category in categories" :key="'filter-buttons-' + category.name" class="col-md-3 mb-3">
-        <div class="text-center py-4 fs-4 rounded filter-button text-capitalize" role="button"
+        <div @click="selectedCategory = category.name"
+          class="text-center py-4 fs-4 rounded filter-button text-capitalize" role="button"
           :style="{ backgroundImage: `url(${category.backgroundImg})` }">
           <b>
             {{ category.name }}
