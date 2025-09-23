@@ -8,6 +8,7 @@ export class WatchersController extends BaseController {
     this.router
       .use(Auth0Provider.getAuthorizedUserInfo)
       .post('', this.createWatcher)
+      .delete('/:watcherId', this.deleteWatcher)
   }
 
   async createWatcher(request, response, next) {
@@ -16,6 +17,16 @@ export class WatchersController extends BaseController {
       watcherData.accountId = request.userInfo.id
       const watcher = await watchersService.createWatcher(watcherData)
       response.send(watcher)
+    } catch (error) {
+      next(error)
+    }
+  }
+
+  async deleteWatcher(request, response, next) {
+    try {
+      const watcherId = request.params.watcherId
+      await watchersService.deleteWatcher(watcherId)
+      response.send('Deleted watcher!')
     } catch (error) {
       next(error)
     }

@@ -16,6 +16,15 @@ class WatchersService {
     const watchers = await dbContext.Watchers.find({ accountId: userId }).populate('album')
     return watchers
   }
+  async deleteWatcher(watcherId) {
+    const watcher = await dbContext.Watchers.findById(watcherId)
+
+    if (!watcher) {
+      throw new Error(`Invalid watcher id: ${watcherId}`)
+    }
+
+    await watcher.deleteOne() // deletes itself from the database
+  }
 }
 
 export const watchersService = new WatchersService()
