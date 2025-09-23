@@ -27,7 +27,7 @@ class AlbumsService {
   async archiveAlbum(albumId) {
     const album = await this.getAlbumById(albumId)
 
-    album.archived = true
+    album.archived = !album.archived
 
     await album.save() // notifies the database of changes
 

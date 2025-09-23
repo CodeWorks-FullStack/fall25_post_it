@@ -26,8 +26,8 @@ async function getAlbumById() {
 
 async function archiveAlbum() {
   const confirmed = await Pop.confirm(
-    'Are you sure you want to archive this album?',
-    'No one can add pictures to the album after it has been archived'
+    `Are you sure you want to ${album.value.archived ? 'unarchive' : 'archive'} this album?`,
+    `${album.value.archived ? 'Anyone' : 'No one'} can add pictures to the album after it has been ${album.value.archived ? 'unarchived' : 'archived'}`
   )
 
   if (!confirmed) {
@@ -71,7 +71,7 @@ async function archiveAlbum() {
                 <!-- TODO unarchive album -->
                 <button v-if="album.creatorId == account?.id" @click="archiveAlbum()"
                   class="btn btn-pink rounded-pill archive-button px-3 py-2" type="button">
-                  Archive Album <span class="mdi mdi-close-circle"></span>
+                  {{ album.archived ? 'Unarchive' : 'Archive' }} album <span class="mdi mdi-close-circle"></span>
                 </button>
               </div>
               <div class="d-flex gap-2 align-items-end justify-content-end">
