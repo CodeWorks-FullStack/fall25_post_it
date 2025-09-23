@@ -9,6 +9,7 @@ import { Pop } from '@/utils/Pop.js';
 import { computed, onMounted } from 'vue';
 
 const albums = computed(() => AppState.albums)
+const account = computed(() => AppState.account)
 
 onMounted(() => {
   getAlbums()
@@ -34,7 +35,7 @@ async function getAlbums() {
       </div>
       <!-- TODO filter buttons -->
       <!-- TODO disable create button if not logged in -->
-      <div class="col-md-3">
+      <div v-if="account" class="col-md-3">
         <div class="create-bg text-center py-4 fs-4 rounded" role="button" data-bs-toggle="modal"
           data-bs-target="#album-form-modal">
           <b>Create +</b>
