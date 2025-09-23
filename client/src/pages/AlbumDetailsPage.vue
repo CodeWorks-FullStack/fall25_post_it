@@ -10,7 +10,8 @@ import { useRoute } from 'vue-router';
 const album = computed(() => AppState.activeAlbum)
 const account = computed(() => AppState.account)
 const watcherProfiles = computed(() => AppState.watcherProfiles)
-const isWatching = computed(() => watcherProfiles.value.some(watcher => watcher.accountId == account.value.id))
+// NOTE Some determines whether the specified callback function returns true for any element of an array
+const isWatching = computed(() => watcherProfiles.value.some(watcher => watcher.accountId == account.value?.id))
 const route = useRoute()
 
 onMounted(() => {

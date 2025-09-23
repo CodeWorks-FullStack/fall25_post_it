@@ -13,7 +13,14 @@ class WatchersService {
     return watchers
   }
   async getWatchersByAccountId(userId) {
-    const watchers = await dbContext.Watchers.find({ accountId: userId }).populate('album')
+    // Nested populate
+    const watchers = await dbContext.Watchers.find({ accountId: userId }).populate({
+      path: 'album',
+      populate: {
+        path: 'creator watcherCount',
+        select: 'name picture'
+      }
+    })
     return watchers
   }
   async deleteWatcher(watcherId) {

@@ -1,17 +1,43 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 import { AppState } from '../AppState.js';
+import { Pop } from '@/utils/Pop.js';
+import { logger } from '@/utils/Logger.js';
+import { watchersService } from '@/services/WatchersService.js';
 
 const account = computed(() => AppState.account)
+
+onMounted(() => {
+  getMyWatchedAlbums()
+})
+
+
+async function getMyWatchedAlbums() {
+  try {
+    await watchersService.getMyWatchedAlbums()
+  } catch (error) {
+    Pop.error(error)
+    logger.error('COULD NOT GET MY WATCHED ALBUMS', error)
+  }
+}
 
 </script>
 
 <template>
-  <div class="about text-center">
+  <div>
     <div v-if="account">
-      <h1>Welcome {{ account.name }}</h1>
-      <img class="rounded" :src="account.picture" alt="" />
-      <p>{{ account.email }}</p>
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div class="text-center">
+              <span>Welcome back <b>{{ account.name }}</b></span>
+              <img :src="account.picture" alt="your picture" class="account-picture ms-3">
+
+            </div>
+            <p class="text-center mt-4">you are watching 12 albums</p>
+          </div>
+        </div>
+      </div>
     </div>
     <div v-else>
       <h1>Loading... <i class="mdi mdi-loading mdi-spin"></i></h1>
@@ -20,7 +46,10 @@ const account = computed(() => AppState.account)
 </template>
 
 <style scoped lang="scss">
-img {
-  max-width: 100px;
+.account-picture {
+  height: 4rem;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 50%;
 }
 </style>
