@@ -1,3 +1,5 @@
+import { Profile } from "./Account.js"
+
 export class Album {
   constructor(data) {
     this.id = data.id || data._id
@@ -8,7 +10,7 @@ export class Album {
     this.category = data.category
     this.createdAt = new Date(data.createdAt)
     this.updatedAt = new Date(data.updatedAt)
-    this.creator = data.creator
+    this.creator = new Profile(data.creator)
     this.description = data.description
     this.watcherCount = data.watcherCount
   }

@@ -1,3 +1,5 @@
+import { Profile } from "./Account.js"
+
 export class Watcher {
   constructor(data) {
     this.id = data.id || data._id
@@ -5,6 +7,6 @@ export class Watcher {
     this.albumId = data.albumId
     this.createdAt = new Date(data.createdAt)
     this.updatedAt = new Date(data.updatedAt)
-    this.profile = data.profile
+    this.profile = new Profile(data.profile)
   }
 }
