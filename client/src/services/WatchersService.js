@@ -8,7 +8,7 @@ class WatchersService {
     const response = await api.get('account/watching')
     logger.log('GOT MY WATCHED ALBUMS 👀👀👀', response.data)
     const watcherAlbums = response.data.map(pojo => new WatcherAlbum(pojo))
-    logger.log(watcherAlbums)
+    AppState.watcherAlbums = watcherAlbums
   }
   async createWatcher(watcherData) {
     const response = await api.post('api/watchers', watcherData)

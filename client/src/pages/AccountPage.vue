@@ -4,8 +4,10 @@ import { AppState } from '../AppState.js';
 import { Pop } from '@/utils/Pop.js';
 import { logger } from '@/utils/Logger.js';
 import { watchersService } from '@/services/WatchersService.js';
+import AlbumCard from '@/components/AlbumCard.vue';
 
 const account = computed(() => AppState.account)
+const watcherAlbums = computed(() => AppState.watcherAlbums)
 
 onMounted(() => {
   getMyWatchedAlbums()
@@ -21,6 +23,7 @@ async function getMyWatchedAlbums() {
   }
 }
 
+
 </script>
 
 <template>
@@ -35,6 +38,17 @@ async function getMyWatchedAlbums() {
 
             </div>
             <p class="text-center mt-4">you are watching 12 albums</p>
+          </div>
+        </div>
+        <div class="row">
+          <div v-for="watcher in watcherAlbums" :key="watcher.id" class="col-md-4 mb-4">
+            <AlbumCard :album="watcher.album" />
+            <div class="text-end mt-1">
+              <button class="btn btn-pink rounded-pill">
+                Leave <span class="mdi mdi-arrow-left"></span>
+              </button>
+
+            </div>
           </div>
         </div>
       </div>
