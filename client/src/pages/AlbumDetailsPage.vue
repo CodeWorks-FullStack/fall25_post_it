@@ -9,6 +9,7 @@ import { useRoute } from 'vue-router';
 
 const album = computed(() => AppState.activeAlbum)
 const account = computed(() => AppState.account)
+const watcherProfiles = computed(() => AppState.watcherProfiles)
 const route = useRoute()
 
 onMounted(() => {
@@ -107,8 +108,12 @@ async function getWatchersByAlbumId() {
             <b class="d-block">Join</b>
           </button>
         </div>
-        <div>
-
+        <div class="row mt-1">
+          <div v-for="watcher in watcherProfiles" :key="watcher.id" class="col-4">
+            <img :src="watcher.profile.picture" :alt="'Profile picture for ' + watcher.profile.name"
+              class="watcher-profile-picture"
+              :title="`${watcher.profile.name} has been watching this album since ${watcher.createdAt.toLocaleDateString()}`">
+          </div>
         </div>
       </div>
       <!-- ANCHOR pictures -->
@@ -140,6 +145,13 @@ async function getWatchersByAlbumId() {
   aspect-ratio: 1/1;
   border-radius: 50%;
   object-fit: cover;
+}
+
+.watcher-profile-picture {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  box-shadow: 5px 5px var(--bs-light);
 }
 
 .album-details {
