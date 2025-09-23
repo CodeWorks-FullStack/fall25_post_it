@@ -23,6 +23,22 @@ async function getMyWatchedAlbums() {
   }
 }
 
+async function deleteWatcher(watcherId) {
+  const confirmed = await Pop.confirm('Are you sure you no longer want to watch this album?')
+
+  if (!confirmed) {
+    return
+  }
+
+  try {
+    logger.log('watcher id', watcherId)
+    await watchersService.deleteWatcher(watcherId)
+  } catch (error) {
+    Pop.error(error)
+    logger.error('COULD NOT DELETE WATCHER', error)
+  }
+}
+
 
 </script>
 
@@ -44,10 +60,9 @@ async function getMyWatchedAlbums() {
           <div v-for="watcher in watcherAlbums" :key="watcher.id" class="col-md-4 mb-4">
             <AlbumCard :album="watcher.album" />
             <div class="text-end mt-1">
-              <button class="btn btn-pink rounded-pill">
+              <button @click="deleteWatcher(watcher.id)" class="btn btn-pink rounded-pill" type="button">
                 Leave <span class="mdi mdi-arrow-left"></span>
               </button>
-
             </div>
           </div>
         </div>
