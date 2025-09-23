@@ -64,13 +64,13 @@ async function archiveAlbum() {
               {{ album.description }}
             </p>
             <div class="d-md-flex justify-content-between align-items-end">
-
               <div class="d-flex justify-content-center justify-content-md-start gap-2">
-                <div class="bg-purple rounded-pill px-3">
+                <div class="bg-purple rounded-pill px-3 py-2">
                   {{ album.category }}
                 </div>
+                <!-- TODO unarchive album -->
                 <button v-if="album.creatorId == account?.id" @click="archiveAlbum()"
-                  class="btn btn-pink rounded-pill archive-button" type="button">
+                  class="btn btn-pink rounded-pill archive-button px-3 py-2" type="button">
                   Archive Album <span class="mdi mdi-close-circle"></span>
                 </button>
               </div>
@@ -88,9 +88,7 @@ async function archiveAlbum() {
     <div class="row">
       <div class="col-12">
         <h2 class="text-center">
-          Loading...
-          <span class="mdi mdi-loading mdi-spin"></span>
-
+          Loading... <span class="mdi mdi-loading mdi-spin"></span>
         </h2>
       </div>
     </div>

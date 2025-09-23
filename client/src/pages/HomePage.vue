@@ -26,8 +26,14 @@ async function getAlbums() {
 </script>
 
 <template>
-  <section class="container">
+  <section class="container mb-5">
     <div class="row filter-section">
+      <div class="col-12">
+        <h2>Find Your Interest</h2>
+        <hr>
+      </div>
+      <!-- TODO filter buttons -->
+      <!-- TODO disable create button if not logged in -->
       <div class="col-md-3">
         <div class="create-bg text-center py-4 fs-4 rounded" role="button" data-bs-toggle="modal"
           data-bs-target="#album-form-modal">
