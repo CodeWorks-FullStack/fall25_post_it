@@ -15,7 +15,7 @@ class AlbumsService {
   }
 
   async getAlbumById(albumId) {
-    const album = await dbContext.Albums.findById(albumId).populate('creator', 'name picture')
+    const album = await dbContext.Albums.findById(albumId).populate('creator', 'name picture').populate('watcherCount')
 
     if (album == null) {
       throw new Error(`Invalid album id: ${albumId}`)

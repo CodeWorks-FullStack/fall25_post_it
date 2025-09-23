@@ -94,6 +94,27 @@ async function getWatchersByAlbumId() {
         </div>
       </div>
     </div>
+    <div class="row mt-3">
+      <!-- ANCHOR watchers -->
+      <div class="col-md-3">
+        <div class="d-flex">
+          <div class="bg-dark rounded p-2 flex-grow-1">
+            <span class="d-block">{{ album.watcherCount }}</span>
+            <span>Watchers</span>
+          </div>
+          <button class="btn btn-cyan">
+            <span class="mdi mdi-account-plus"></span>
+            <b class="d-block">Join</b>
+          </button>
+        </div>
+        <div>
+
+        </div>
+      </div>
+      <!-- ANCHOR pictures -->
+      <div class="col-md-9">
+      </div>
+    </div>
   </section>
   <section v-else class="container">
     <div class="row">
