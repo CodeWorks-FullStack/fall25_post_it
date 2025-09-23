@@ -7,6 +7,8 @@ class WatchersService {
   async deleteWatcher(watcherId) {
     const response = await api.delete(`api/watchers/${watcherId}`)
     logger.log('DELETED WATCHER!', response.data)
+    const index = AppState.watcherAlbums.findIndex(watcher => watcher.id == watcherId)
+    AppState.watcherAlbums.splice(index, 1)
   }
   async getMyWatchedAlbums() {
     const response = await api.get('account/watching')
