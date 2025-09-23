@@ -8,6 +8,8 @@ import { logger } from '@/utils/Logger.js';
 import { Pop } from '@/utils/Pop.js';
 import { computed, onMounted, ref } from 'vue';
 
+// NOTE a computed can have a more complex function
+// a computed must return a value
 const albums = computed(() => {
 
   if (selectedCategory.value == 'all') {
@@ -74,8 +76,10 @@ async function getAlbums() {
         <h2>Find Your Interest</h2>
         <hr>
       </div>
-      <!-- TODO filter buttons -->
-      <div v-for="category in categories" :key="'filter-buttons-' + category.name" class="col-md-3 mb-3">
+      <!-- NOTE makes sure that this key is unique for this specific v-for -->
+      <!-- NOTE key => filter-button-all, filter-button-food, etc. -->
+      <div v-for="category in categories" :key="'filter-button-' + category.name" class="col-md-3 mb-3">
+        <!-- NOTE changes the ref value to whichever category is clicked on -->
         <div @click="selectedCategory = category.name"
           class="text-center py-4 fs-4 rounded filter-button text-capitalize" role="button"
           :style="{ backgroundImage: `url(${category.backgroundImg})` }">

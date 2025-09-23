@@ -10,7 +10,8 @@ import { useRoute } from 'vue-router';
 const album = computed(() => AppState.activeAlbum)
 const account = computed(() => AppState.account)
 const watcherProfiles = computed(() => AppState.watcherProfiles)
-// NOTE Some determines whether the specified callback function returns true for any element of an array
+// NOTE the some array method determines whether the specified callback function returns true for any element of an array
+// NOTE this checks to see if the logged in user is currently watching the album
 const isWatching = computed(() => watcherProfiles.value.some(watcher => watcher.accountId == account.value?.id))
 const route = useRoute()
 
@@ -21,7 +22,6 @@ onMounted(() => {
 
 async function getAlbumById() {
   try {
-    // logger.log('Album id is ' + route.params.albumId)
     await albumsService.getAlbumById(route.params.albumId)
   } catch (error) {
     Pop.error(error)
@@ -40,7 +40,6 @@ async function archiveAlbum() {
   }
 
   try {
-    // logger.log('ARCHIVE ALBUM!', route.params.albumId)
     await albumsService.archiveAlbum(route.params.albumId)
   } catch (error) {
     Pop.error(error)
@@ -59,8 +58,8 @@ async function getWatchersByAlbumId() {
 
 async function createWatcher() {
   try {
+    // NOTE your request body must be formatted as an object!
     const watcherData = { albumId: route.params.albumId }
-    logger.log('watcher data', watcherData)
     await watchersService.createWatcher(watcherData)
   } catch (error) {
     Pop.error(error)
@@ -71,9 +70,9 @@ async function createWatcher() {
 
 
 <template>
-  <section v-if="album" class="container">
+  <div v-if="album" class="container">
     <div class="row">
-      <div class="col-12">
+      <section class="col-12">
         <div class="d-flex justify-content-center align-items-end rounded p-2 cover-img"
           :style="{ backgroundImage: `url(${album.coverImg})` }">
           <div class="bg-dark rounded mb-5 p-2 album-details">
@@ -105,11 +104,11 @@ async function createWatcher() {
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
     <div class="row mt-3">
       <!-- ANCHOR watchers -->
-      <div class="col-md-3">
+      <section class="col-md-3">
         <div class="d-flex">
           <div class="bg-dark rounded p-2 flex-grow-1">
             <b class="d-block">{{ album.watcherCount }}</b>
@@ -131,21 +130,21 @@ async function createWatcher() {
               :title="`${watcher.profile.name} has been watching this album since ${watcher.createdAt.toLocaleDateString()}`">
           </div>
         </div>
-      </div>
+      </section>
       <!-- ANCHOR pictures -->
-      <div class="col-md-9">
-      </div>
+      <section class="col-md-9">
+      </section>
     </div>
-  </section>
-  <section v-else class="container">
+  </div>
+  <div v-else class="container">
     <div class="row">
-      <div class="col-12">
+      <section class="col-12">
         <h2 class="text-center">
           Loading... <span class="mdi mdi-loading mdi-spin"></span>
         </h2>
-      </div>
+      </section>
     </div>
-  </section>
+  </div>
 </template>
 
 

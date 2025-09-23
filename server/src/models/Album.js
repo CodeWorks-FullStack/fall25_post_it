@@ -24,7 +24,7 @@ AlbumSchema.virtual('creator', {
 })
 
 AlbumSchema.virtual('watcherCount', {
-  localField: '_id',
+  localField: '_id', // you can always use your own id from your schema
   ref: 'Watcher',
   foreignField: 'albumId',
   justOne: false,

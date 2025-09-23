@@ -13,11 +13,14 @@ class WatchersService {
     return watchers
   }
   async getWatchersByAccountId(userId) {
-    // Nested populate
+    // NOTE Regular populate
+    // const watchers = await dbContext.Watchers.find({ accountId: userId }).populate('album')
+
+    // NOTE Nested populate
     const watchers = await dbContext.Watchers.find({ accountId: userId }).populate({
-      path: 'album',
+      path: 'album', // populate album first
       populate: {
-        path: 'creator watcherCount',
+        path: 'creator watcherCount', // populate from album schema
         select: 'name picture'
       }
     })

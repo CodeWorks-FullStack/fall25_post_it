@@ -11,7 +11,7 @@ export class Account extends Profile {
     super(data)
     this.email = data.email
 
-    // REVIEW INHERITANCE
+    // REVIEW INHERITANCE (all of these properties are inherited from the profile class)
     // this.id = data.id
     // this.name = data.name
     // this.picture = data.picture

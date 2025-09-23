@@ -9,6 +9,7 @@ export class AlbumsController extends BaseController {
     this.router
       .get('', this.getAllAlbums)
       .get('/:albumId', this.getAlbumById)
+      // NOTE pay close attention to the request URL in Postman
       .get('/:albumId/watchers', this.getWatchersByAlbumId)
       .use(Auth0Provider.getAuthorizedUserInfo) // anything *after* the .use requires auth
       .post('', this.createAlbum)
