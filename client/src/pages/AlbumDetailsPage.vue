@@ -54,6 +54,17 @@ async function getWatchersByAlbumId() {
     logger.error('COULD NOT GET WATCHERS', error)
   }
 }
+
+async function createWatcher() {
+  try {
+    const watcherData = { albumId: route.params.albumId }
+    logger.log('watcher data', watcherData)
+    await watchersService.createWatcher(watcherData)
+  } catch (error) {
+    Pop.error(error)
+    logger.error('COULD NOT WATCH ALBUM', error)
+  }
+}
 </script>
 
 
@@ -80,7 +91,6 @@ async function getWatchersByAlbumId() {
                 <div class="bg-purple rounded-pill px-3 py-2">
                   {{ album.category }}
                 </div>
-                <!-- TODO unarchive album -->
                 <button v-if="album.creatorId == account?.id" @click="archiveAlbum()"
                   class="btn btn-pink rounded-pill archive-button px-3 py-2" type="button">
                   {{ album.archived ? 'Unarchive' : 'Archive' }} album <span class="mdi mdi-close-circle"></span>
@@ -100,16 +110,16 @@ async function getWatchersByAlbumId() {
       <div class="col-md-3">
         <div class="d-flex">
           <div class="bg-dark rounded p-2 flex-grow-1">
-            <span class="d-block">{{ album.watcherCount }}</span>
-            <span>Watchers</span>
+            <b class="d-block">{{ album.watcherCount }}</b>
+            <b>Watchers</b>
           </div>
-          <button class="btn btn-cyan">
+          <button v-if="account" @click="createWatcher()" class="btn btn-cyan" type="button">
             <span class="mdi mdi-account-plus"></span>
             <b class="d-block">Join</b>
           </button>
         </div>
         <div class="row mt-1">
-          <div v-for="watcher in watcherProfiles" :key="watcher.id" class="col-4">
+          <div v-for="watcher in watcherProfiles" :key="watcher.id" class="col-4 mb-3">
             <img :src="watcher.profile.picture" :alt="'Profile picture for ' + watcher.profile.name"
               class="watcher-profile-picture"
               :title="`${watcher.profile.name} has been watching this album since ${watcher.createdAt.toLocaleDateString()}`">
