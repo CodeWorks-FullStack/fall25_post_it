@@ -10,6 +10,7 @@ import { useRoute } from 'vue-router';
 const album = computed(() => AppState.activeAlbum)
 const account = computed(() => AppState.account)
 const watcherProfiles = computed(() => AppState.watcherProfiles)
+const isWatching = computed(() => watcherProfiles.value.some(watcher => watcher.accountId == account.value.id))
 const route = useRoute()
 
 onMounted(() => {
@@ -113,7 +114,11 @@ async function createWatcher() {
             <b class="d-block">{{ album.watcherCount }}</b>
             <b>Watchers</b>
           </div>
-          <button v-if="account" @click="createWatcher()" class="btn btn-cyan" type="button">
+          <div v-if="isWatching" class="bg-pink rounded p-2 text-center">
+            <span class="d-block mdi mdi-heart"></span>
+            <b>Watching</b>
+          </div>
+          <button v-else-if="account" @click="createWatcher()" class="btn btn-cyan" type="button">
             <span class="mdi mdi-account-plus"></span>
             <b class="d-block">Join</b>
           </button>
