@@ -12,6 +12,10 @@ class WatchersService {
     const watchers = await dbContext.Watchers.find({ albumId: albumId }).populate('profile', 'name picture')
     return watchers
   }
+  async getWatchersByAccountId(userId) {
+    const watchers = await dbContext.Watchers.find({ accountId: userId }).populate('album')
+    return watchers
+  }
 }
 
 export const watchersService = new WatchersService()
