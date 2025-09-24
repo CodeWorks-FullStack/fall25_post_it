@@ -2,6 +2,7 @@
 import { AppState } from '@/AppState.js';
 import ModalWrapper from '@/components/ModalWrapper.vue';
 import PictureCard from '@/components/PictureCard.vue';
+import PictureForm from '@/components/PictureForm.vue';
 import { albumsService } from '@/services/AlbumsService.js';
 import { picturesService } from '@/services/PicturesService.js';
 import { watchersService } from '@/services/WatchersService.js';
@@ -167,7 +168,7 @@ async function getPicturesByAlbumId() {
     </div>
   </div>
   <ModalWrapper modalId="picture-form-modal" modalHeader="Create Picture">
-    heyo picture form is gonna go here
+    <PictureForm />
   </ModalWrapper>
 </template>
 
