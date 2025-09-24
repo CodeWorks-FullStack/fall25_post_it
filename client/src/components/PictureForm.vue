@@ -2,6 +2,7 @@
 import { picturesService } from '@/services/PicturesService.js';
 import { logger } from '@/utils/Logger.js';
 import { Pop } from '@/utils/Pop.js';
+import { Modal } from 'bootstrap';
 import { ref } from 'vue';
 import { useRoute } from 'vue-router';
 
@@ -15,6 +16,8 @@ const editablePictureData = ref({
 async function createPicture() {
   try {
     await picturesService.createPicture(editablePictureData.value)
+    editablePictureData.value.imgUrl = '' // clears form
+    Modal.getInstance('#picture-form-modal').hide() // hides modal
   } catch (error) {
     Pop.error(error)
     logger.error('COULD NOT CREATE PICTURE', error)

@@ -153,8 +153,8 @@ async function getPicturesByAlbumId() {
         </div>
       </section>
     </div>
-    <button v-if="account" class="btn btn-success picture-button m-3" type="button" data-bs-toggle="modal"
-      data-bs-target="#picture-form-modal">
+    <button v-if="account" :disabled="album.archived" class="btn btn-success picture-button m-3" type="button"
+      data-bs-toggle="modal" data-bs-target="#picture-form-modal">
       Add Picture <span class="mdi mdi-plus-box"></span>
     </button>
   </div>
