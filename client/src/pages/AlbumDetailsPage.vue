@@ -1,6 +1,7 @@
 <script setup>
 import { AppState } from '@/AppState.js';
 import { albumsService } from '@/services/AlbumsService.js';
+import { picturesService } from '@/services/PicturesService.js';
 import { watchersService } from '@/services/WatchersService.js';
 import { logger } from '@/utils/Logger.js';
 import { Pop } from '@/utils/Pop.js';
@@ -18,6 +19,7 @@ const route = useRoute()
 onMounted(() => {
   getAlbumById()
   getWatchersByAlbumId()
+  getPicturesByAlbumId()
 })
 
 async function getAlbumById() {
@@ -64,6 +66,15 @@ async function createWatcher() {
   } catch (error) {
     Pop.error(error)
     logger.error('COULD NOT WATCH ALBUM', error)
+  }
+}
+
+async function getPicturesByAlbumId() {
+  try {
+    await picturesService.getPicturesByAlbumId(route.params.albumId)
+  } catch (error) {
+    Pop.error(error)
+    logger.error('COULD NOT GET PICTURES', error)
   }
 }
 </script>
