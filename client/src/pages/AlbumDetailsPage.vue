@@ -87,6 +87,7 @@ async function getPicturesByAlbumId() {
 <template>
   <div v-if="album" class="container">
     <div class="row">
+      <!-- ANCHOR album details -->
       <section class="col-12">
         <div class="d-flex justify-content-center align-items-end rounded p-2 cover-img"
           :style="{ backgroundImage: `url(${album.coverImg})` }">

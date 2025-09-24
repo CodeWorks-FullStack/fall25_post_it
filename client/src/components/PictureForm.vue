@@ -35,7 +35,7 @@ async function createPicture() {
       <label for="picture-img-url">Picture Image URL</label>
     </div>
     <div class="text-end">
-      <button class="btn btn-success">Submit</button>
+      <button class="btn btn-success" type="submit">Submit</button>
     </div>
   </form>
 </template>

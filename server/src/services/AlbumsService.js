@@ -29,7 +29,7 @@ class AlbumsService {
     const album = await this.getAlbumById(albumId)
 
     // NOTE use != for comparison, if using !== you must .toString any objectId from mongoose
-    // NOTE ALWAYS VALIDATE BEFORE PERFORMING ACTIONS IN THE DATABASE
+    // NOTE ALWAYS VALIDATE OWNERSHIP *BEFORE* PERFORMING ACTIONS IN THE DATABASE
     if (userInfo.id != album.creatorId) {
       throw new Forbidden(`YOU CANNOT ARCHIVE ANOTHER USER'S ALBUM, ${userInfo.name.toUpperCase()}!`)
     }

@@ -40,7 +40,7 @@ defineProps({
   transition: opacity 200ms ease;
 }
 
-.picture-img:hover+.creator-info {
+.position-relative:hover .creator-info {
   opacity: 1;
 }
 </style>

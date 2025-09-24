@@ -4,6 +4,7 @@ import { albumsService } from "./AlbumsService.js"
 
 class PicturesService {
   async createPicture(pictureData) {
+    // NOTE services can talk to each other 🤝
     const album = await albumsService.getAlbumById(pictureData.albumId)
 
     if (album.archived) {
