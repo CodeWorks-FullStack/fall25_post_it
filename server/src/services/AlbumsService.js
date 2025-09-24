@@ -1,4 +1,5 @@
 import { dbContext } from "../db/DbContext.js"
+import { Forbidden } from "../utils/Errors.js"
 
 class AlbumsService {
 
@@ -24,8 +25,12 @@ class AlbumsService {
     return album
   }
 
-  async archiveAlbum(albumId) {
+  async archiveAlbum(albumId, userInfo) {
     const album = await this.getAlbumById(albumId)
+
+    if (userInfo.id != album.creatorId) {
+      throw new Forbidden(`YOU CANNOT ARCHIVE ANOTHER USER'S ALBUM, ${userInfo.name.toUpperCase()}!`)
+    }
 
     album.archived = !album.archived
 
