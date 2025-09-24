@@ -25,7 +25,8 @@ export class WatchersController extends BaseController {
   async deleteWatcher(request, response, next) {
     try {
       const watcherId = request.params.watcherId
-      await watchersService.deleteWatcher(watcherId)
+      const userInfo = request.userInfo
+      await watchersService.deleteWatcher(watcherId, userInfo)
       response.send('Deleted watcher!')
     } catch (error) {
       next(error)

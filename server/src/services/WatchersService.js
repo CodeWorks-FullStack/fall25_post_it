@@ -1,4 +1,5 @@
 import { dbContext } from "../db/DbContext.js"
+import { Forbidden } from "../utils/Errors.js"
 
 class WatchersService {
   async createWatcher(watcherData) {
@@ -26,11 +27,16 @@ class WatchersService {
     })
     return watchers
   }
-  async deleteWatcher(watcherId) {
+  async deleteWatcher(watcherId, userInfo) {
     const watcher = await dbContext.Watchers.findById(watcherId)
 
     if (!watcher) {
       throw new Error(`Invalid watcher id: ${watcherId}`)
+    }
+
+    // NOTE use != for comparison, if using !== you must .toString any objectId from mongoose
+    if (watcher.accountId != userInfo.id) {
+      throw new Forbidden(`YOU CANNOT DELETE ANOTHER USER'S WATCHER, ${userInfo.name.toUpperCase()}!!!`)
     }
 
     await watcher.deleteOne() // deletes itself from the database
