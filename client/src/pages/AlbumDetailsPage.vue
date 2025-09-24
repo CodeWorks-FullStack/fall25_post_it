@@ -1,5 +1,7 @@
 <script setup>
 import { AppState } from '@/AppState.js';
+import ModalWrapper from '@/components/ModalWrapper.vue';
+import PictureCard from '@/components/PictureCard.vue';
 import { albumsService } from '@/services/AlbumsService.js';
 import { picturesService } from '@/services/PicturesService.js';
 import { watchersService } from '@/services/WatchersService.js';
@@ -14,6 +16,7 @@ const watcherProfiles = computed(() => AppState.watcherProfiles)
 // NOTE the some array method determines whether the specified callback function returns true for any element of an array
 // NOTE this checks to see if the logged in user is currently watching the album
 const isWatching = computed(() => watcherProfiles.value.some(watcher => watcher.accountId == account.value?.id))
+const pictures = computed(() => AppState.pictures)
 const route = useRoute()
 
 onMounted(() => {
@@ -143,9 +146,16 @@ async function getPicturesByAlbumId() {
         </div>
       </section>
       <!-- ANCHOR pictures -->
-      <section class="col-md-9">
+      <section class="col-md-9 masonry-container">
+        <div v-for="picture in pictures" :key="picture.id">
+          <PictureCard :picture="picture" />
+        </div>
       </section>
     </div>
+    <button v-if="account" class="btn btn-success picture-button m-3" type="button" data-bs-toggle="modal"
+      data-bs-target="#picture-form-modal">
+      Add Picture <span class="mdi mdi-plus-box"></span>
+    </button>
   </div>
   <div v-else class="container">
     <div class="row">
@@ -156,6 +166,9 @@ async function getPicturesByAlbumId() {
       </section>
     </div>
   </div>
+  <ModalWrapper modalId="picture-form-modal" modalHeader="Create Picture">
+    heyo picture form is gonna go here
+  </ModalWrapper>
 </template>
 
 
@@ -182,6 +195,16 @@ async function getPicturesByAlbumId() {
 
 .album-details {
   width: 75%;
+}
+
+.masonry-container {
+  columns: 300px;
+}
+
+.picture-button {
+  position: fixed;
+  bottom: 0;
+  right: 0;
 }
 
 @media screen AND (max-width: 767.8px) {
