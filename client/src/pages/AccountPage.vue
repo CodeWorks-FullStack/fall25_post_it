@@ -53,7 +53,7 @@ async function deleteWatcher(watcherId) {
               <img :src="account.picture" alt="your picture" class="account-picture ms-3">
 
             </div>
-            <p class="text-center mt-4">you are watching 12 albums</p>
+            <p class="text-center mt-4">you are watching {{ watcherAlbums.length }} albums</p>
           </div>
         </div>
         <div class="row">
