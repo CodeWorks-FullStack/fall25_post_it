@@ -148,9 +148,7 @@ async function getPicturesByAlbumId() {
       </section>
       <!-- ANCHOR pictures -->
       <section class="col-md-9 masonry-container">
-        <div v-for="picture in pictures" :key="picture.id">
-          <PictureCard :picture="picture" />
-        </div>
+        <PictureCard v-for="picture in pictures" :key="picture.id" :picture="picture" />
       </section>
     </div>
     <button v-if="account" :disabled="album.archived" class="btn btn-success picture-button m-3" type="button"
@@ -199,7 +197,11 @@ async function getPicturesByAlbumId() {
 }
 
 .masonry-container {
-  columns: 300px;
+  columns: 250px;
+
+  >div {
+    break-inside: avoid;
+  }
 }
 
 .picture-button {
