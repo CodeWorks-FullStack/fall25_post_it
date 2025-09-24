@@ -126,7 +126,7 @@ async function createWatcher() {
         <div class="row mt-1">
           <div v-for="watcher in watcherProfiles" :key="watcher.id" class="col-4 mb-3">
             <img :src="watcher.profile.picture" :alt="'Profile picture for ' + watcher.profile.name"
-              class="watcher-profile-picture"
+              class="watcher-profile-picture rounded"
               :title="`${watcher.profile.name} has been watching this album since ${watcher.createdAt.toLocaleDateString()}`">
           </div>
         </div>
