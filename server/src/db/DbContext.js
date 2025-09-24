@@ -3,6 +3,7 @@ import { AccountSchema } from '../models/Account.js'
 import { ValueSchema } from '../models/Value.js'
 import { AlbumSchema } from '../models/Album.js';
 import { WatcherSchema } from '../models/Watcher.js';
+import { PictureSchema } from '../models/Picture.js';
 
 class DbContext {
   Account = mongoose.model('Account', AccountSchema)
