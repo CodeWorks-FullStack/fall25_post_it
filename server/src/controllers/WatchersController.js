@@ -1,6 +1,7 @@
 import { Auth0Provider } from "@bcwdev/auth0provider";
 import { watchersService } from "../services/WatchersService.js";
 import BaseController from "../utils/BaseController.js";
+import { socketProvider } from "../SocketProvider.js";
 
 export class WatchersController extends BaseController {
   constructor() {
@@ -17,6 +18,10 @@ export class WatchersController extends BaseController {
       watcherData.accountId = request.userInfo.id
       const watcher = await watchersService.createWatcher(watcherData)
       response.send(watcher)
+
+      // @ts-ignore
+      socketProvider.messageUser(watcher.album.creatorId.toString(), 'WATCHED_ALBUM', watcher)
+
     } catch (error) {
       next(error)
     }
