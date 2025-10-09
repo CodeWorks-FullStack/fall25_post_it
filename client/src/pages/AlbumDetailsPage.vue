@@ -3,13 +3,14 @@ import { AppState } from '@/AppState.js';
 import ModalWrapper from '@/components/ModalWrapper.vue';
 import PictureCard from '@/components/PictureCard.vue';
 import PictureForm from '@/components/PictureForm.vue';
+import { albumsHandler } from '@/handlers/AlbumsHandler.js';
 import { albumsService } from '@/services/AlbumsService.js';
 import { picturesService } from '@/services/PicturesService.js';
 import { watchersService } from '@/services/WatchersService.js';
 import { logger } from '@/utils/Logger.js';
 import { Pop } from '@/utils/Pop.js';
-import { computed, onMounted } from 'vue';
-import { useRoute } from 'vue-router';
+import { computed, onMounted, onUnmounted } from 'vue';
+import { onBeforeRouteLeave, useRoute } from 'vue-router';
 
 const album = computed(() => AppState.activeAlbum)
 const account = computed(() => AppState.account)
@@ -24,7 +25,20 @@ onMounted(() => {
   getAlbumById()
   getWatchersByAlbumId()
   getPicturesByAlbumId()
+  joinAlbumRoom()
 })
+
+onBeforeRouteLeave(() => {
+  leaveAlbumRoom()
+})
+
+function joinAlbumRoom() {
+  albumsHandler.emit('JOIN_ROOM', route.params.albumId)
+}
+
+function leaveAlbumRoom() {
+  albumsHandler.emit('LEAVE_ROOM', route.params.albumId)
+}
 
 async function getAlbumById() {
   try {
