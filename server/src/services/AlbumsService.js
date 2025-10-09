@@ -11,7 +11,7 @@ class AlbumsService {
   }
 
   async getAllAlbums() {
-    const albums = await dbContext.Albums.find().populate('creator', 'name picture').populate('watcherCount')
+    const albums = await dbContext.Albums.find().populate('creator', 'name picture').populate('watcherCount').sort('-createdAt')
     return albums
   }
 

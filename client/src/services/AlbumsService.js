@@ -8,7 +8,7 @@ class AlbumsService {
     const response = await api.post('api/albums', albumData)
     logger.log('CREATED ALBUM ✨📔', response.data)
     const album = new Album(response.data)
-    AppState.albums.push(album)
+    // AppState.albums.unshift(album) albumHandler updates state now!
     return album
   }
   async archiveAlbum(albumId) {

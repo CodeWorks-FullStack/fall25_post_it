@@ -32,7 +32,7 @@ async function createAlbum() {
     Modal.getInstance('#album-form-modal').hide() // hide modal
 
     // NOTE pushes the user to the details page
-    router.push({ name: 'Album Details', params: { albumId: album.id } })
+    // router.push({ name: 'Album Details', params: { albumId: album.id } })
   } catch (error) {
     Pop.error(error)
     logger.error('COULD NOT CREATE ALBUM', error)

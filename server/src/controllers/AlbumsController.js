@@ -27,7 +27,7 @@ export class AlbumsController extends BaseController {
       const album = await albumsService.createAlbum(albumData)
       response.send(album)
 
-      socketProvider.messageAll('ALBUM_CREATED')
+      socketProvider.messageAll('ALBUM_CREATED', album)
     } catch (error) {
       next(error)
     }
